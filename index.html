@@ -238,6 +238,46 @@
 
   
 
+  <!-- Inquiry Success Popup -->
+
+<dialog id="inquirySuccessModal"
+        class="inquiry-success-modal"
+        aria-labelledby="inquirySuccessTitle">
+
+    <div class="inquiry-success-icon"
+         aria-hidden="true">
+        &#10003;
+    </div>
+
+    <h2 id="inquirySuccessTitle">
+        Inquiry Submitted Successfully!
+    </h2>
+
+    <p>
+        Thank you for your interest in AQMS.
+        Your inquiry has been received.
+    </p>
+
+    <p id="inquirySuccessMessage"></p>
+
+    <div class="inquiry-success-actions">
+
+        <a id="inquiryContinueBtn"
+           class="btn btn-gold">
+            Continue
+        </a>
+
+        <button type="button"
+                class="btn btn-outline"
+                onclick="document.getElementById('inquirySuccessModal').close()">
+            Back to Website
+        </button>
+
+    </div>
+
+</dialog>
+
+  
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script src="js/supabase.js"></script>
