@@ -132,19 +132,29 @@
 
 
     main { position: relative; z-index: 1; }
-    section { max-width: 1240px; margin: 0 auto; padding: 5.5rem 1.5rem; }
+    section {
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: 3rem 1.5rem;
+      }
+      
+      main > section {
+          scroll-margin-top: 90px;
+      }
 
                                                 /* Hero */
 
 
     .hero {
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: 7rem;
-      position: relative;
-    }
+          min-height: 65vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding-top: 8rem;
+          padding-bottom: 2.5rem;
+          position: relative;
+      }
+
     .hero-tag {
       display: inline-flex;
       align-items: center;
@@ -174,7 +184,13 @@
       max-width: 650px;
       margin-bottom: 2.2rem;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem; }
+      .hero-cta {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1rem;
+          margin-bottom: 0;
+      }
+      
 
 
 
@@ -209,7 +225,9 @@
 
 
 
-    .sec-head { margin-bottom: 2.5rem; }
+      .sec-head {
+          margin-bottom: 1.5rem;
+      }
     .sec-head small {
       color: var(--gold);
       text-transform: uppercase;
@@ -229,15 +247,21 @@
 
 
     .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2rem;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.8rem;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 1.25rem;
+      }
+
+    .tabs { 
+          display: flex; 
+          flex-wrap: wrap; 
+          gap: 0.5rem; 
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tab {
+    
+.tab {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
@@ -892,3 +916,123 @@ nav a:focus-visible {
         flex-direction: column;
     }
 }      
+
+/* ======================================== */
+/* INQUIRY SUCCESS POPUP                    */
+/* ======================================== */
+
+.inquiry-success-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: calc(100% - 2rem);
+    max-width: 460px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(20, 38, 61, 0.2);
+}
+
+.inquiry-success-modal::backdrop {
+    background: rgba(20, 38, 61, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.inquiry-success-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.inquiry-success-modal h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+}
+
+.inquiry-success-modal p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+}
+
+#inquirySuccessMessage {
+    font-size: 0.85rem;
+}
+
+.inquiry-success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.inquiry-success-actions .btn {
+    width: 100%;
+    padding: 0.85rem 1rem;
+}
+
+/* ======================================== */
+/* COMPACT MOBILE WEBSITE                   */
+/* ======================================== */
+
+@media (max-width: 768px) {
+
+    main > section:not(.dashboard-section) {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        scroll-margin-top: 80px;
+    }
+
+    main > .hero {
+        min-height: auto;
+        padding-top: 7rem;
+        padding-bottom: 2rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.9rem, 7vw, 2.8rem);
+    }
+
+    .hero-tag {
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        margin-bottom: 1.5rem;
+    }
+
+    .sec-head {
+        margin-bottom: 1.25rem;
+    }
+
+    .inquiry-success-modal {
+        padding: 1.5rem;
+    }
+
+    .inquiry-success-modal h2 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Prevent public section spacing in dashboard */
+
+.admin-main .dashboard-section {
+    padding: 0;
+    max-width: none;
+    scroll-margin-top: 0;
+}
