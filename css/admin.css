@@ -56,14 +56,18 @@
 /* --- Admin Header --- */
 
 .admin-header {
-    position: relative;
-    top: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-shrink: 0;
     width: 100%;
     padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
 }
 
 .admin-header h1 {
