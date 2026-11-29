@@ -1393,6 +1393,18 @@ function renderDashboardInquiries() {
                 viewDashboardInquiry(inquiry.id);
             })
         );
+        
+        if (dashboardCurrentAccount?.role === 'admin') {
+        
+            actions.append(
+                dashboardButton('Delete', () => {
+                    deleteDashboardInquiry(
+                        inquiry.id,
+                        inquiry.company
+                    );
+                }, true)
+            );
+        }
 
         tr.append(
             dashboardCell(inquiry.company),
@@ -1408,6 +1420,80 @@ function renderDashboardInquiries() {
         );
 
         tbody.appendChild(tr);
+    }
+}
+
+// --- Delete Inquiry (Admin Only) ---
+
+async function deleteDashboardInquiry(id, company) {
+
+    if (productOperationInProgress) return;
+
+    if (dashboardCurrentAccount?.role !== 'admin') {
+        alert('Administrator access required.');
+        return;
+    }
+
+    const confirmed = confirm(
+        'Delete inquiry from "' +
+        (company || 'Unknown Company') +
+        '"?\n\nThis action is permanent and cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    productOperationInProgress = true;
+
+    dashboardMessage(
+        'inquiriesStatus',
+        'Deleting inquiry...',
+        'loading'
+    );
+
+    try {
+
+        await requireDashboardAdmin();
+
+        await query(
+            sb.from('inquiries')
+                .delete()
+                .eq('id', id)
+                .select('id')
+                .single()
+        );
+
+        if (selectedInquiryId === id) {
+            closeDashboardInquiry();
+        }
+
+        dashboardInquiryRows =
+            dashboardInquiryRows.filter(
+                row => row.id !== id
+            );
+
+        renderDashboardInquiries();
+
+        await loadDashboardInquiries();
+
+        await loadDashboardStats();
+
+        await loadRecentInquiries();
+
+        alert('Inquiry deleted successfully.');
+
+    } catch (err) {
+
+        dashboardMessage(
+            'inquiriesStatus',
+            'Unable to confirm deletion: ' + err.message,
+            'error'
+        );
+
+        console.error('Inquiry deletion error:', err);
+
+    } finally {
+
+        productOperationInProgress = false;
     }
 }
 
@@ -2385,8 +2471,12 @@ async function loadDashboardRole() {
         $('currentLoginRole').textContent =
             row.role || '—';
 
-        $('manageLoginsNav').hidden =
+       $('manageLoginsNav').hidden =
             row.role !== 'admin';
+        
+        if (!$('inquiriesSection').hidden) {
+            renderDashboardInquiries();
+        }
 
     } catch (err) {
 
