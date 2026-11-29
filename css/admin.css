@@ -1127,3 +1127,50 @@ dialog.card [role="status"] {
 dialog.card [role="status"]:empty {
     display: none;
 }
+
+
+/* --- Fixed Desktop Dashboard Layout --- */
+
+@media (min-width: 769px) {
+
+    body:has(.admin-layout:not([hidden])) {
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .admin-header {
+        flex-shrink: 0;
+    }
+
+    .admin-layout {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .admin-sidebar {
+        position: relative;
+        top: auto;
+        height: 100%;
+        min-height: 0;
+        align-self: stretch;
+        overflow-y: auto;
+    }
+
+    .admin-sidebar-footer {
+        flex-shrink: 0;
+        margin-top: auto;
+    }
+
+    .admin-main {
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .dashboard-section {
+        padding: 0;
+        max-width: none;
+    }
+}
