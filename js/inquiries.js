@@ -198,6 +198,45 @@ function resetInquiry() {
 }
 
 
+// --- Inquiry Success Popup ---
+
+function showInquirySuccess(channel, destination) {
+
+    const modal = $('inquirySuccessModal');
+    const continueBtn = $('inquiryContinueBtn');
+    const message = $('inquirySuccessMessage');
+
+    continueBtn.href = destination;
+
+    if (channel === "whatsapp") {
+
+        continueBtn.textContent = "Continue to WhatsApp";
+
+        continueBtn.target = "_blank";
+
+        continueBtn.rel = "noopener noreferrer";
+
+        message.textContent =
+            "Continue to WhatsApp to send your prepared message.";
+
+    } else {
+
+        continueBtn.textContent = "Continue to Email";
+
+        continueBtn.removeAttribute("target");
+
+        continueBtn.removeAttribute("rel");
+
+        message.textContent =
+            "Continue to your email application to send your prepared message.";
+    }
+
+    closeModal('trayModal');
+
+    modal.showModal();
+}
+
+
 // --- Shared Submission Function ---
 
 async function submitInquiry(channel) {
@@ -279,15 +318,12 @@ async function submitInquiry(channel) {
     }
 
     resetInquiry();
-
+    
     setInquiryBusy(false);
-
-    inquiryMessage(
-        "Inquiry saved successfully.",
-        "success"
-    );
-
-    window.location.href = destination;
+    
+    inquiryMessage("");
+    
+    showInquirySuccess(channel, destination);
 }
 
 
